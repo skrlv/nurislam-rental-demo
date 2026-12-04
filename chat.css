@@ -44,3 +44,9 @@
   .chat-launcher { transition: none; }
   .chat-transcript { scroll-behavior: auto; }
 }
+
+.chat-header { padding-block: 9px; }
+.chat-message { padding: 9px 12px; margin-bottom: 9px; }
+.chat-transcript { padding-block: 12px 6px; }
+.chat-footnote { padding-block: 5px 9px; }
+.chat-send svg, .chat-close svg { width: 18px; height: 18px; }

@@ -1,4 +1,6 @@
-import { getCars, getReservations, getStorageStatus, createReservation, updateReservation, createCar, updateCar, isSafeCarImage, DEFAULT_CAR_IMAGE, MAX_CAR_IMAGE_LENGTH, resetDemo, subscribe, defaultPeriod, toLocalInput, parseLocalDateTime, formatDateTime, durationLabel, STATUS_LABELS } from './store.js?v=20261117-fleet';
+import { getCars, getReservations, getStorageStatus, createReservation, updateReservation, createCar, updateCar, isSafeCarImage, DEFAULT_CAR_IMAGE, MAX_CAR_IMAGE_LENGTH, resetDemo, subscribe, defaultPeriod, toLocalInput, parseLocalDateTime, formatDateTime, durationLabel, STATUS_LABELS } from './store.js?v=20261204-grid';
+
+import { icon } from './icons.js';
 
 const $ = selector => document.querySelector(selector);
 const DAY = 86400000, OFFSET = 10800000;
@@ -73,7 +75,7 @@ function selectDay(index) {
 
 function renderCalendar(cars, reservations) {
   const weekStart = monday() + weekOffset * 7 * DAY;
-  $('#week-label').textContent = `${dateText(weekStart, { day: 'numeric', month: 'short' })} — ${dateText(weekStart + 6 * DAY, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  $('#week-label').textContent = `С ${dateText(weekStart, { day: 'numeric', month: 'short' })} по ${dateText(weekStart + 6 * DAY, { day: 'numeric', month: 'short', year: 'numeric' })}`;
   const root = $('#calendar-grid'); root.replaceChildren();
   const dayPicker = $('#calendar-days'); dayPicker.replaceChildren();
   root.append(el('div', 'calendar-corner', 'АВТОМОБИЛЬ / ДАТА'));
@@ -104,8 +106,8 @@ function renderCalendar(cars, reservations) {
       const cell = el('div', `calendar-cell${isToday ? ' today' : ''}`);
       cell.dataset.day = String(i);
       if (car.active) {
-        const add = button('+', 'calendar-add', () => openReservation(car.id, date));
-        add.append(el('span', 'add-label', 'Запись'));
+        const add = button('', 'calendar-add', () => openReservation(car.id, date));
+        add.append(icon('plus'), el('span', 'add-label', 'Запись'));
         add.setAttribute('aria-label', `Добавить запись: ${car.name}, ${dateText(date, { day: 'numeric', month: 'long' })}`);
         cell.append(add);
       }
@@ -119,8 +121,8 @@ function renderCalendar(cars, reservations) {
           card?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
           card?.focus({ preventScroll: true });
         });
-        chip.append(el('strong', '', `${from}–${until}`), el('span', 'chip-event', record.isExample ? 'Пример занятости' : record.eventType), el('span', 'chip-status', STATUS_LABELS[record.status]));
-        chip.title = `${STATUS_LABELS[record.status]} · ${record.customerName} · ${formatDateTime(record.start)} — ${formatDateTime(record.end)}`;
+        chip.append(el('strong', '', `${from} до ${until}`), el('span', 'chip-event', record.isExample ? 'Пример занятости' : record.eventType), el('span', 'chip-status', STATUS_LABELS[record.status]));
+        chip.title = `${STATUS_LABELS[record.status]} · ${record.customerName} · с ${formatDateTime(record.start)} до ${formatDateTime(record.end)}`;
         cell.append(chip);
       }
       root.append(cell);

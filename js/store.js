@@ -77,7 +77,7 @@ export function defaultPeriod(mode = 'hours', now = Date.now()) {
 
 export function formatDateTime(value, options = {}) {
   const parsed = new Date(value);
-  if (!Number.isFinite(parsed.getTime())) return '—';
+  if (!Number.isFinite(parsed.getTime())) return 'Дата не указана';
   return new Intl.DateTimeFormat('ru-RU', { timeZone: DEMO_TIMEZONE, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', ...options }).format(parsed);
 }
 

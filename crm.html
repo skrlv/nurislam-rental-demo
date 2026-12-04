@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#1b302a">
-  <title>Демо CRM — NURISLAM</title>
+  <title>Nurislam | Демо CRM</title>
   <meta name="description" content="Демонстрационный календарь аренды и управление тестовыми заявками. Данные сохраняются только в этом браузере.">
-  <link rel="stylesheet" href="crm.css?v=20261204-mobile">
-  <script type="module" src="js/crm.js?v=20261204-mobile"></script>
+  <link rel="stylesheet" href="ui.css?v=20261204-grid">
+  <link rel="stylesheet" href="crm.css?v=20261204-grid">
+  <script type="module" src="js/crm.js?v=20261204-grid"></script>
 </head>
 <body>
   <a class="skip-link" href="#crm-main">К содержимому</a>
@@ -17,33 +18,33 @@
       <a class="brand" href="index.html">NURISLAM<span>RENTAL STUDIO</span></a>
       <div class="workspace-label"><span class="status-dot"></span> Демо CRM</div>
       <nav class="tabs" aria-label="Разделы CRM">
-        <button type="button" class="tab active" data-tab="calendar" aria-pressed="true"><span class="tab-icon" aria-hidden="true">▦</span>Календарь</button>
-        <button type="button" class="tab" data-tab="requests" aria-pressed="false"><span class="tab-icon" aria-hidden="true">≡</span>Заявки <span id="pending-badge" class="nav-badge">0</span></button>
-        <button type="button" class="tab" data-tab="fleet" aria-pressed="false"><span class="tab-icon" aria-hidden="true">◇</span>Автомобили</button>
+        <button type="button" class="tab active" data-tab="calendar" aria-pressed="true"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#calendar"></use></svg>Календарь</button>
+        <button type="button" class="tab" data-tab="requests" aria-pressed="false"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#list"></use></svg>Заявки <span id="pending-badge" class="nav-badge">0</span></button>
+        <button type="button" class="tab" data-tab="fleet" aria-pressed="false"><svg class="ui-icon tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#car"></use></svg>Автомобили</button>
       </nav>
-      <div class="sidebar-bottom"><p>Данные этого браузера</p><span>Без авторизации и общей базы. Все записи — тестовые.</span><a href="index.html">← Открыть сайт</a></div>
+      <div class="sidebar-bottom"><p>Данные этого браузера</p><span>Без авторизации и общей базы. Здесь только тестовые записи.</span><a href="index.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#previous"></use></svg> Открыть сайт</a></div>
     </aside>
     <main id="crm-main" class="main">
-      <header class="page-header"><div><p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ · ДЕМОВЕРСИЯ</p><h1 id="page-title">Календарь аренды</h1><p id="page-description" class="page-description">Занятость автомобилей по дням.</p></div><button id="add-reservation" class="button primary" type="button"><span aria-hidden="true">＋</span> Добавить запись</button></header>
-      <div class="demo-notice"><span class="notice-icon" aria-hidden="true">i</span><p><strong>Демо CRM.</strong> Записи видны только в этом браузере. Используйте вымышленные имена и контакты.</p></div>
+      <header class="page-header"><div><h1 id="page-title">Календарь аренды</h1><p id="page-description" class="page-description">Занятость автомобилей по дням.</p></div><button id="add-reservation" class="button primary" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#plus"></use></svg> Добавить запись</button></header>
+      <div class="demo-notice"><svg class="ui-icon notice-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#info"></use></svg><p><strong>Демо CRM.</strong> Записи видны только в этом браузере. Используйте вымышленные имена и контакты.</p></div>
       <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
       <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-      <section class="stats" aria-label="Сводка демоданных"><div class="stat"><span>В каталоге</span><strong id="stat-cars">—</strong></div><div class="stat"><span>Новых заявок</span><strong id="stat-pending">—</strong></div><div class="stat"><span>Подтверждено</span><strong id="stat-confirmed">—</strong></div></section>
+      <section class="stats" aria-label="Сводка демоданных"><div class="stat"><span>В каталоге</span><strong id="stat-cars"><span class="stat-loading">Загрузка</span></strong></div><div class="stat"><span>Новых заявок</span><strong id="stat-pending"><span class="stat-loading">Загрузка</span></strong></div><div class="stat"><span>Подтверждено</span><strong id="stat-confirmed"><span class="stat-loading">Загрузка</span></strong></div></section>
       <section id="panel-calendar" class="panel" aria-label="Календарь">
-        <div class="panel-heading"><div><h2 id="week-label">Неделя</h2><p>Все даты и время — МСК, UTC+3</p></div><div class="calendar-controls"><button id="previous-week" class="icon-button" aria-label="Предыдущая неделя" type="button">←</button><button id="current-week" class="button secondary" type="button">Сегодня</button><button id="next-week" class="icon-button" aria-label="Следующая неделя" type="button">→</button></div></div>
+        <div class="panel-heading"><div><h2 id="week-label">Неделя</h2><p>Московское время, UTC+3</p></div><div class="calendar-controls"><button id="previous-week" class="icon-button" aria-label="Предыдущая неделя" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#previous"></use></svg></button><button id="current-week" class="button secondary" type="button">Сегодня</button><button id="next-week" class="icon-button" aria-label="Следующая неделя" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#next"></use></svg></button></div></div>
         <div class="legend"><span><i class="confirmed"></i>Подтверждено</span><span><i class="pending"></i>Заявка</span><span><i class="blocked"></i>Недоступен</span></div>
         <div id="calendar-days" class="calendar-days" role="group" aria-label="Выбор дня недели"></div>
         <div class="calendar-scroll" role="region" aria-label="Занятость автомобилей"><div id="calendar-grid" class="calendar-grid"></div></div>
         <p class="calendar-hint">Заявка ещё не резервирует время. После подтверждения автомобиль станет недоступен на выбранный период.</p>
       </section>
       <section id="panel-requests" class="panel" aria-label="Заявки" hidden><div class="panel-heading"><div><h2>Все записи</h2><p>Подтверждайте, завершайте или отменяйте тестовые заявки.</p></div><label class="filter-label">Статус<select id="request-filter"><option value="all">Все записи</option><option value="pending">Новые заявки</option><option value="confirmed">Подтверждённые</option><option value="blocked">Блокировки</option><option value="completed">Завершённые</option><option value="cancelled">Отменённые</option></select></label></div><div id="request-list" class="request-list"></div></section>
-      <section id="panel-fleet" class="panel fleet-panel" aria-label="Автомобили" hidden><div class="panel-heading"><div><h2>Демонстрационный автопарк</h2><p>Добавляйте автомобили, меняйте фотографии и видимость. Данные сохраняются в этом браузере.</p></div><button id="add-car" class="button primary" type="button"><span aria-hidden="true">＋</span> Добавить автомобиль</button></div><div id="fleet-grid" class="fleet-grid"></div></section>
+      <section id="panel-fleet" class="panel fleet-panel" aria-label="Автомобили" hidden><div class="panel-heading"><div><h2>Автопарк</h2><p>Добавляйте автомобили, меняйте фотографии и видимость. Данные сохраняются в этом браузере.</p></div><button id="add-car" class="button primary" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#plus"></use></svg> Добавить автомобиль</button></div><div id="fleet-grid" class="fleet-grid"></div></section>
       <footer class="crm-footer"><p>Это интерактивный прототип, а не рабочая система бронирования.</p><button id="reset-demo" class="text-button" type="button">Восстановить демоданные</button></footer>
     </main>
   </div>
 
   <dialog id="reservation-dialog" class="modal" aria-labelledby="reservation-title">
-    <form id="reservation-form"><div class="modal-heading"><div><p class="eyebrow">ТЕСТОВАЯ ЗАПИСЬ</p><h2 id="reservation-title">Добавить в календарь</h2></div><button class="close-button" type="button" data-close-dialog="reservation-dialog" aria-label="Закрыть">×</button></div>
+    <form id="reservation-form"><div class="modal-heading"><div><p class="eyebrow">ТЕСТОВАЯ ЗАПИСЬ</p><h2 id="reservation-title">Добавить в календарь</h2></div><button class="close-button" type="button" data-close-dialog="reservation-dialog" aria-label="Закрыть"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#close"></use></svg></button></div>
       <p class="modal-subtitle">Никаких сообщений клиентам. Запись останется в этом браузере.</p>
       <label>Автомобиль<select name="carId" id="reservation-car" required></select></label>
       <div class="form-grid"><label>Начало · МСК<input name="start" type="datetime-local" required></label><label>Окончание · МСК<input name="end" type="datetime-local" required></label></div>
@@ -56,7 +57,7 @@
   </dialog>
   <dialog id="car-dialog" class="modal small-modal" aria-labelledby="car-title">
     <form id="car-form">
-      <div class="modal-heading"><div><p class="eyebrow">АВТОПАРК</p><h2 id="car-title">Добавить автомобиль</h2></div><button class="close-button" type="button" data-close-dialog="car-dialog" aria-label="Закрыть">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow">АВТОПАРК</p><h2 id="car-title">Добавить автомобиль</h2></div><button class="close-button" type="button" data-close-dialog="car-dialog" aria-label="Закрыть"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#close"></use></svg></button></div>
       <p class="modal-subtitle">Автомобиль появится в каталоге и календаре этого браузера.</p>
       <input name="id" type="hidden">
       <label>Название<input name="name" type="text" maxlength="80" placeholder="Например, BMW 5 серии" required></label>

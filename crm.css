@@ -133,3 +133,41 @@ body:has(dialog[open]) { overflow: hidden; }
   .modal-actions .button { font-size: 12px; }
   .toast { pointer-events: none; bottom: max(14px, env(safe-area-inset-bottom)); }
 }
+
+.sidebar-bottom a { display: inline-flex; gap: 7px; align-items: center; }
+.tab .ui-icon { width: 19px; height: 19px; }
+.icon-button, .close-button { display: inline-grid; place-items: center; padding: 0; }
+.calendar-add .ui-icon, .button .ui-icon, .sidebar-bottom .ui-icon { width: 16px; height: 16px; }
+.notice-icon.ui-icon { border: 0; height: 17px; }
+.page-header { gap: 12px 20px; }
+.page-description { margin-top: 4px; }
+.demo-notice { margin-block: 14px; }
+.stats { margin-bottom: 16px; gap: 10px; }
+.stat { padding-block: 12px; }
+.panel-heading { padding-block: 16px; }
+.calendar-car { padding-block: 11px; }
+.request-card { padding-block: 14px; gap: 9px 16px; }
+.request-time p { margin: 2px 0; }
+.crm-footer { margin-top: 14px; }
+@container (max-width: 50rem) {
+  .calendar-days { margin-bottom: 6px; }
+  .calendar-car { padding-block: 9px; }
+}
+@media (max-width: 800px) {
+  .sidebar { padding-block: 10px 6px; }
+  .tabs { margin-top: 6px; }
+  .tab .ui-icon { display: block; width: 16px; height: 16px; }
+  .stats { gap: 6px; }
+  .demo-notice { margin-block: 9px; }
+}
+@media (max-width: 480px) {
+  .stat { padding-block: 8px; }
+  .main { padding-top: 13px; }
+  .demo-notice { font-size: 11px; }
+  .panel-heading { padding-block: 11px; }
+  .calendar-controls { gap: 5px; }
+  .legend { padding-bottom: 6px; }
+  .crm-footer { margin-top: 8px; }
+}
+
+.stat .stat-loading { display: block; min-height: 0; font-size: 11px; }

@@ -6,21 +6,22 @@
   <meta name="theme-color" content="#514a59">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Демонстрационная версия сайта премиального автопроката: выберите автомобиль, проверьте тестовый календарь и познакомьтесь с помощником по аренде.">
-  <title>Nurislam — автомобили для важных событий</title>
-  <meta property="og:title" content="Nurislam — автомобили для важных событий">
+  <title>Nurislam | Автомобили для важных событий</title>
+  <meta property="og:title" content="Nurislam | Автомобили для важных событий">
   <meta property="og:description" content="Премиальные автомобили. Дизайн и интерактивная демонстрация сервиса аренды.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/images/hero-720.webp" imagesrcset="assets/images/hero-480.webp 480w, assets/images/hero-720.webp 720w, assets/images/hero-1024.webp 1024w, assets/images/hero-1280.webp 1280w, assets/images/hero-1920.webp 1672w" imagesizes="(max-width: 575px) 130vw, (max-width: 700px) 750px, (max-width: 1150px) 110vw, 100vw" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261204-mobile">
-  <link rel="stylesheet" href="chat.css?v=20261204-mobile">
+  <link rel="stylesheet" href="ui.css?v=20261204-grid">
+  <link rel="stylesheet" href="styles.css?v=20261204-grid">
+  <link rel="stylesheet" href="chat.css?v=20261204-grid">
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к автомобилям</a>
   <header class="site-header">
-    <a class="wordmark" href="#" aria-label="Nurislam — на главную">nurislam.magomedow</a>
+    <a class="wordmark" href="#" aria-label="Nurislam, на главную">nurislam.magomedow</a>
     <span class="demo-tag">Демоверсия</span>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span></span><span></span></button>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><svg class="ui-icon menu-open-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#menu"></use></svg><svg class="ui-icon menu-close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#close"></use></svg></button>
     <nav class="site-nav" id="site-nav" aria-label="Основное меню">
       <a href="#catalog">Автомобили</a>
       <a href="#how-it-works">Как арендовать</a>
@@ -35,10 +36,9 @@
       <div class="hero-copy">
         <p class="eyebrow">Премиальные автомобили</p>
         <h1 id="hero-title"><span>Искусство</span><span>производить впечатление</span></h1>
-        <p class="hero-subtitle">Для важных событий. И красивых воспоминаний.</p>
+        <a class="hero-explore" href="#booking">Подобрать автомобиль <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#down"></use></svg></a>
       </div>
-      <a class="hero-explore" href="#booking" aria-label="Перейти к выбору периода"><span>Ваш особенный момент</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
-      <span class="image-caption">Иллюстрация будущего автопарка</span>
+      <span class="image-caption">Демонстрационный автопарк</span>
     </section>
 
     <section class="booking-section page-shell" id="booking" aria-label="Подбор автомобиля">
@@ -51,12 +51,12 @@
         </fieldset>
         <div class="booking-fields">
           <div class="booking-field date-field">
-            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
+            <svg class="ui-icon field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#calendar"></use></svg>
             <label for="start">Начало</label>
             <input type="datetime-local" id="start" name="start" required aria-describedby="time-zone">
           </div>
           <div class="booking-field date-field">
-            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>
+            <svg class="ui-icon field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#calendar"></use></svg>
             <label for="end">Окончание</label>
             <input type="datetime-local" id="end" name="end" required aria-describedby="time-zone">
           </div>
@@ -68,19 +68,17 @@
             <label for="car-select">Автомобиль</label>
             <select id="car-select" name="car"><option value="">Любая модель</option></select>
           </div>
-          <button class="button button-primary check-button" type="submit"><span>Проверить доступность</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          <button class="button button-primary check-button" type="submit"><span>Проверить доступность</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#next"></use></svg></button>
         </div>
-        <div class="booking-meta"><span id="time-zone">Время — МСК, UTC+3</span><span id="period-duration"></span></div>
+        <div class="booking-meta"><span id="time-zone">Московское время, UTC+3</span><span id="period-duration"></span></div>
         <p class="form-message" id="form-message" role="status" aria-live="polite">Выберите период, чтобы увидеть свободные автомобили.</p>
       </form>
-      <p class="demo-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>Тестовый календарь. Заявки сохраняются только в этом браузере.</span></p>
+      <p class="demo-notice"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#info"></use></svg><span>Тестовый календарь. Заявки сохраняются только в этом браузере.</span></p>
     </section>
 
     <section class="catalog-section page-shell" id="catalog" aria-labelledby="catalog-title">
-      <div class="section-heading centered">
-        <p class="eyebrow">Найдите свой характер</p>
-        <h2 id="catalog-title">Выберите свой автомобиль</h2>
-        <p>Для свадьбы, встречи или особого события.</p>
+      <div class="section-heading">
+        <h2 id="catalog-title">Автопарк</h2>
       </div>
       <div class="catalog-toolbar">
         <div class="catalog-filters" role="group" aria-label="Фильтр по событию">
@@ -96,33 +94,33 @@
 
     <section class="how-section" id="how-it-works" aria-labelledby="how-title">
       <div class="page-shell how-layout">
-        <div class="section-heading"><p class="eyebrow">От выбора к событию</p><h2 id="how-title">Всё начинается<br>с ваших планов.</h2><p>Несколько простых шагов —<br>и все детали в одном месте.</p></div>
+        <div class="section-heading"><h2 id="how-title">Как арендовать</h2></div>
         <ol class="steps-list">
           <li><span class="step-number">01</span><div><h3>Выберите даты</h3><p>Несколько часов, сутки или несколько дней. Укажите начало и окончание, чтобы проверить весь период.</p></div></li>
           <li><span class="step-number">02</span><div><h3>Найдите автомобиль</h3><p>Посмотрите доступность в тестовом календаре. Помощник подскажет, как выбрать срок и оформить запрос.</p></div></li>
-          <li><span class="step-number">03</span><div><h3>Проверьте заявку</h3><p>Создайте тестовый запрос и откройте демо CRM. Подтверждение в календаре покажет, как работает бронирование.</p><a class="text-link" href="crm.html">Посмотреть демо CRM <span aria-hidden="true">↗</span></a></div></li>
+          <li><span class="step-number">03</span><div><h3>Проверьте заявку</h3><p>Создайте тестовый запрос и откройте демо CRM. Подтверждение в календаре покажет, как работает бронирование.</p><a class="text-link" href="crm.html">Посмотреть демо CRM <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#next"></use></svg></a></div></li>
         </ol>
       </div>
     </section>
 
     <section class="faq-section page-shell" id="questions" aria-labelledby="faq-title">
-      <div class="section-heading"><p class="eyebrow">Перед поездкой</p><h2 id="faq-title">Важные детали</h2><p>Коротко о том, как устроен подбор.</p><button type="button" class="text-link" id="ask-assistant">Спросить помощника <span aria-hidden="true">↗</span></button></div>
+      <div class="section-heading"><h2 id="faq-title">Вопросы об аренде</h2><button type="button" class="text-link" id="ask-assistant">Спросить помощника <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#next"></use></svg></button></div>
       <div class="faq-list">
-        <details><summary>Можно арендовать на несколько часов?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Да, предусмотрен выбор на часы, сутки и несколько дней. Укажите точное время начала и окончания. В демоверсии это позволит проверить принцип работы календаря.</p></details>
-        <details><summary>Как узнать, свободен ли автомобиль?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Выберите период и нажмите «Проверить доступность». Сайт проверит его целиком. Сейчас календарь тестовый и работает только в вашем браузере; для реальных бронирований будет подключена общая база.</p></details>
-        <details><summary>Сколько стоит аренда и нужен ли залог?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Тарифы, залог и условия ещё уточняются у владельца. Поэтому в демонстрационной версии нет вымышленных цен и расчётов стоимости.</p></details>
-        <details><summary>Аренда с водителем или без?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Доступные форматы, город работы и условия подачи будут подтверждены владельцем. Пока сайт показывает дизайн и процесс выбора, а не действующее предложение аренды.</p></details>
-        <details><summary>Тестовая заявка действительно бронирует машину?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Нет. Она сохраняется локально в вашем браузере и никому не отправляется. В демо CRM можно проверить подтверждение, отмену и защиту от пересечения времени. Пожалуйста, не вводите реальные персональные данные.</p></details>
+        <details><summary>Можно арендовать на несколько часов?<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#plus"></use></svg></summary><p>Да, предусмотрен выбор на часы, сутки и несколько дней. Укажите точное время начала и окончания. В демоверсии это позволит проверить принцип работы календаря.</p></details>
+        <details><summary>Как узнать, свободен ли автомобиль?<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#plus"></use></svg></summary><p>Выберите период и нажмите «Проверить доступность». Сайт проверит его целиком. Сейчас календарь тестовый и работает только в вашем браузере; для реальных бронирований будет подключена общая база.</p></details>
+        <details><summary>Сколько стоит аренда и нужен ли залог?<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#plus"></use></svg></summary><p>Тарифы, залог и условия ещё уточняются у владельца. Поэтому в демонстрационной версии нет вымышленных цен и расчётов стоимости.</p></details>
+        <details><summary>Аренда с водителем или без?<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#plus"></use></svg></summary><p>Доступные форматы, город работы и условия подачи будут подтверждены владельцем. Пока сайт показывает дизайн и процесс выбора, а не действующее предложение аренды.</p></details>
+        <details><summary>Тестовая заявка действительно бронирует машину?<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#plus"></use></svg></summary><p>Нет. Она сохраняется локально в вашем браузере и никому не отправляется. В демо CRM можно проверить подтверждение, отмену и защиту от пересечения времени. Пожалуйста, не вводите реальные персональные данные.</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer page-shell"><div><a class="wordmark" href="#">nurislam.magomedow</a><p>Автомобили для важных событий.</p></div><div class="footer-right"><a href="crm.html">Демо CRM <span aria-hidden="true">↗</span></a><span>Демонстрация сервиса · Без реальных бронирований</span></div></footer>
+  <footer class="site-footer page-shell"><div><a class="wordmark" href="#">nurislam.magomedow</a><p>Автомобили для важных событий.</p></div><div class="footer-right"><a href="crm.html">Демо CRM <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#next"></use></svg></a><span>Демоверсия без реальных бронирований</span></div></footer>
 
   <dialog class="request-dialog" id="request-dialog" aria-labelledby="request-title">
-    <button class="dialog-close" type="button" aria-label="Закрыть окно"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <button class="dialog-close" type="button" aria-label="Закрыть окно"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#close"></use></svg></button>
     <div id="request-content">
-      <p class="eyebrow">Проверим путь клиента</p><h2 id="request-title">Тестовая заявка</h2>
+      <h2 id="request-title">Тестовая заявка</h2>
       <p class="dialog-intro">Она останется в этом браузере. Автомобиль в реальном автопарке не бронируется.</p>
       <div class="request-summary" id="request-summary"></div>
       <form id="request-form">
@@ -130,12 +128,12 @@
         <input class="dialog-input" id="test-name" name="customerName" value="Тестовый клиент" maxlength="80" required autocomplete="off" aria-describedby="test-name-hint">
         <p class="field-hint" id="test-name-hint">Используйте вымышленное имя. Контакты не нужны.</p>
         <p class="dialog-error" id="request-error" role="alert"></p>
-        <button class="button button-primary" type="submit">Создать тестовую заявку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <button class="button button-primary" type="submit">Создать тестовую заявку <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#next"></use></svg></button>
       </form>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript-notice">Для проверки календаря и работы помощника включите JavaScript. Эта версия предназначена для демонстрации.</p></noscript>
-  <script type="module" src="js/app.js?v=20261204-mobile"></script>
+  <script type="module" src="js/app.js?v=20261204-grid"></script>
 </body>
 </html>

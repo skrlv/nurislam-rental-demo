@@ -1,14 +1,11 @@
-import { getCars, getStorageStatus, availability, createRequest, subscribe, formatDateTime, parseLocalDateTime, defaultPeriod, toLocalInput, durationLabel, validatePeriod, isSafeCarImage, DEFAULT_CAR_IMAGE } from './store.js?v=20261117-fleet';
-import { initChat } from './chat.js?v=20261204-mobile';
+import { icon } from './icons.js';
+import { getCars, getStorageStatus, availability, createRequest, subscribe, formatDateTime, parseLocalDateTime, defaultPeriod, toLocalInput, durationLabel, validatePeriod, isSafeCarImage, DEFAULT_CAR_IMAGE } from './store.js?v=20261204-grid';
+import { initChat } from './chat.js?v=20261204-grid';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-const icons = {
-  calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>',
-  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>',
-  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>',
-};
+const icons = { calendar: icon('calendar').outerHTML, arrow: icon('next').outerHTML, check: icon('check').outerHTML };
 const eventNames = { wedding: 'Свадьба', meeting: 'Деловая встреча', special: 'Особый случай', '': 'Другое событие' };
 const state = { mode: 'hours', filter: 'all', checkedRange: null, request: null, storageError: false, returnCarId: null };
 const form = $('#availability-form');
@@ -89,7 +86,7 @@ function renderCars() {
   state.storageError = !status.available;
   if (status.message) setMessage(status.message, 'error');
   let freeCount = 0;
-  $('#car-grid').innerHTML = filtered.map((car, index) => {
+  $('#car-grid').innerHTML = filtered.map(car => {
     let availabilityText = 'Доступность по вашим датам';
     let availabilityClass = '';
     let action = 'check';
@@ -118,8 +115,8 @@ function renderCars() {
     const responsiveImage = ['maybach', 'business'].includes(car.id) && image === `assets/images/${car.id}.webp`
       ? ` srcset="assets/images/${car.id}-480.webp 480w, assets/images/${car.id}-800.webp 800w" sizes="(max-width: 515px) calc(100vw - 32px), (max-width: 700px) 480px, (max-width: 1000px) calc((100vw - 68px) / 2), (max-width: 1359px) calc((100vw - 120px) / 3), 412px"` : '';
     return `<article class="car-card">
-      <div class="car-image-wrap"><img src="${escapeHtml(image)}"${responsiveImage} alt="${escapeHtml(car.name)}" width="800" height="540" loading="lazy" decoding="async"><span class="car-image-number">${String(index + 1).padStart(2, '0')} / АВТОМОБИЛИ</span></div>
-      <div class="car-content"><p class="car-category">${car.category === 'wedding' ? 'Для особенных событий' : 'Комфорт в каждой детали'}</p><h3>${escapeHtml(car.name)}</h3><p class="car-description">${escapeHtml(car.description)}</p><p class="car-availability${availabilityClass}">${icons.calendar}<span>${escapeHtml(availabilityText)}</span></p><button class="button button-outline" type="button" data-car-action="${action}" data-car-id="${escapeHtml(car.id)}"${state.storageError ? ' disabled' : ''}>${actionText}${icons.arrow}</button></div>
+      <div class="car-image-wrap"><img src="${escapeHtml(image)}"${responsiveImage} alt="${escapeHtml(car.name)}" width="800" height="540" loading="lazy" decoding="async"></div>
+      <div class="car-content"><p class="car-category">${car.category === 'wedding' ? 'Для свадьбы' : 'Для встречи'}</p><h3>${escapeHtml(car.name)}</h3><p class="car-description">${escapeHtml(car.description)}</p><p class="car-availability${availabilityClass}">${icons.calendar}<span>${escapeHtml(availabilityText)}</span></p><button class="button button-outline" type="button" data-car-action="${action}" data-car-id="${escapeHtml(car.id)}"${state.storageError ? ' disabled' : ''}>${actionText}${icons.arrow}</button></div>
     </article>`;
   }).join('');
   $$('.car-image-wrap img', $('#car-grid')).forEach(image => {
@@ -133,8 +130,8 @@ function renderCars() {
   }
   const checked = state.checkedRange;
   $('#catalog-status').textContent = checked
-    ? `${formatDateTime(checked.start)} — ${formatDateTime(checked.end)} · свободно ${freeCount} из ${filtered.length} · МСК`
-    : 'Выберите период, чтобы проверить тестовый календарь';
+    ? `С ${formatDateTime(checked.start)} до ${formatDateTime(checked.end)} (МСК). Свободно: ${freeCount} из ${filtered.length}.`
+    : `Моделей: ${filtered.length}`;
 }
 
 function setFilter(filter) {
@@ -192,7 +189,7 @@ function handleRequest(event) {
     if (!customerName) throw new Error('Укажите вымышленное имя для теста.');
     const reservation = createRequest({ ...state.request, customerName });
     state.request = null;
-    $('#request-content').innerHTML = `<div class="request-success"><div class="success-mark">${icons.check}</div><p class="eyebrow">Демонстрация работает</p><h2 id="request-title">Тестовая заявка создана</h2><p>Она сохранена только в вашем браузере и никому не отправлена. Реальный автомобиль не забронирован.</p><p>Откройте демо CRM, чтобы подтвердить заявку и увидеть изменение занятости.</p><p class="success-id">ЗАЯВКА ${escapeHtml(reservation.id.slice(0, 8).toUpperCase())}</p><a href="crm.html" class="button button-primary">Открыть демо CRM ${icons.arrow}</a><button class="button button-outline" type="button" data-close-dialog>Продолжить просмотр</button></div>`;
+    $('#request-content').innerHTML = `<div class="request-success"><div class="success-mark">${icons.check}</div><h2 id="request-title">Тестовая заявка создана</h2><p>Она сохранена только в вашем браузере и никому не отправлена. Реальный автомобиль не забронирован.</p><p>Откройте демо CRM, чтобы подтвердить заявку и увидеть изменение занятости.</p><p class="success-id">ЗАЯВКА ${escapeHtml(reservation.id.slice(0, 8).toUpperCase())}</p><a href="crm.html" class="button button-primary">Открыть демо CRM ${icons.arrow}</a><button class="button button-outline" type="button" data-close-dialog>Продолжить просмотр</button></div>`;
     $('[data-close-dialog]', dialog).addEventListener('click', () => dialog.close());
     $('.request-success h2', dialog).setAttribute('tabindex', '-1');
     $('.request-success h2', dialog).focus();
@@ -211,7 +208,7 @@ form.addEventListener('submit', event => {
     if (!status.available) throw new Error(status.message);
     state.checkedRange = { start: range.start, end: range.end };
     renderCars();
-    setMessage(`Период проверен: ${durationLabel(range.start, range.end)}. Результаты — в каталоге ниже.`, 'success');
+    setMessage(`Период проверен: ${durationLabel(range.start, range.end)}. Свободные машины отмечены в каталоге.`, 'success');
     $('#catalog').scrollIntoView({ behavior: motionBehavior(), block: 'start' });
   } catch (error) {
     state.checkedRange = null;

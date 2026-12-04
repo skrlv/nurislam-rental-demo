@@ -105,7 +105,7 @@ export function parsePeriodIntent(message, context = {}, now = Date.now()) {
 
 export function formatPeriod(period) {
   const fmt = value => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
-  return `${fmt(period.start)} — ${fmt(period.end)} (МСК)`;
+  return `с ${fmt(period.start)} до ${fmt(period.end)} (МСК)`;
 }
 
 function matchedCar(text, cars, context) {
@@ -147,7 +147,7 @@ export function answerQuestion(message, context = {}, options = {}) {
   if (period) {
     const selectedCar = matchedCar(text, cars, context);
     let reply = `Предлагаю период: ${formatPeriod(period)}.`;
-    if (period.assumedStart) reply += '\nНачало предложено на завтра, 10:00 — его можно изменить в форме.';
+    if (period.assumedStart) reply += '\nНачало предложено на завтра, 10:00. Время можно изменить в форме.';
     else if (period.assumedTime) reply += '\nВремя не указано: предложил 10:00, можно изменить.';
     reply += '\n\n' + availabilityText(selectedCar ? [selectedCar] : cars, period.start, period.end, options.availability);
     reply += '\n\nНажмите «Применить даты», чтобы перенести период в форму. Бронь автоматически не создаётся.';
@@ -163,7 +163,7 @@ export function answerQuestion(message, context = {}, options = {}) {
   const car = matchedCar(text, cars, {});
   if (car || /машин|авто|автопарк|ролл|ролс|rolls|роис|ройс|майбах|маибах|maybach|мерседес|mercedes|бизнес.?класс|какие\s+модел/.test(text)) {
     const choices = car ? [car] : cars;
-    return respond(choices.length ? `В демонстрационном каталоге: ${choices.map(item => item.name).join(', ')}.\n\nИзображения и состав каталога — примеры. Реальный автопарк нужно подтвердить у владельца. Выберите автомобиль, затем проверьте даты.` : 'В демонстрационном каталоге сейчас нет активных автомобилей.', choices.map(item => ({ type: 'car', label: `Выбрать ${item.name}`, carId: item.id })), ['На 3 часа завтра', 'На двое суток', 'Условия аренды']);
+    return respond(choices.length ? `В демонстрационном каталоге: ${choices.map(item => item.name).join(', ')}.\n\nВ каталоге показаны примеры автомобилей. Реальный автопарк нужно подтвердить у владельца. Выберите автомобиль, затем проверьте даты.` : 'В демонстрационном каталоге сейчас нет активных автомобилей.', choices.map(item => ({ type: 'car', label: `Выбрать ${item.name}`, carId: item.id })), ['На 3 часа завтра', 'На двое суток', 'Условия аренды']);
   }
   if (/заяв|брон|брони|заброн|оформ|заказ|арендовать|аренда/.test(text)) return respond('Выберите начало и окончание, событие и автомобиль, затем проверьте доступность. На этом сайте можно создать только тестовую заявку. Она сохраняется в этом браузере, никому не отправляется и не является бронью.\n\nВ CRM новая заявка имеет статус «Новая заявка». В демонстрационном сценарии менеджер должен подтвердить её; до подтверждения машина не зарезервирована.', [], ['На 3 часа завтра', 'На двое суток', 'Какие машины?']);
   if (/услов|как\s+(работ|снять|взять)|можно\s+ли/.test(text)) return respond('Предусмотрена аренда на часы, сутки или несколько дней. Укажите точные начало и окончание.\n\nЦены, залог, документы, формат с водителем и другие условия пока уточняются у владельца. Здесь можно проверить только демонстрационный сценарий без реального заказа.', [], ['На 3 часа завтра', 'На двое суток', 'Как оформить заявку?']);
