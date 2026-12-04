@@ -1,5 +1,5 @@
 import { getCars, getStorageStatus, availability, createRequest, subscribe, formatDateTime, parseLocalDateTime, defaultPeriod, toLocalInput, durationLabel, validatePeriod, isSafeCarImage, DEFAULT_CAR_IMAGE } from './store.js?v=20261117-fleet';
-import { initChat } from './chat.js?v=20261117-fleet';
+import { initChat } from './chat.js?v=20261204-mobile';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -116,7 +116,7 @@ function renderCars() {
     }
     const image = isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE;
     const responsiveImage = ['maybach', 'business'].includes(car.id) && image === `assets/images/${car.id}.webp`
-      ? ` srcset="assets/images/${car.id}-480.webp 480w, assets/images/${car.id}-800.webp 800w" sizes="(max-width: 700px) 90vw, 33vw"` : '';
+      ? ` srcset="assets/images/${car.id}-480.webp 480w, assets/images/${car.id}-800.webp 800w" sizes="(max-width: 515px) calc(100vw - 32px), (max-width: 700px) 480px, (max-width: 1000px) calc((100vw - 68px) / 2), (max-width: 1359px) calc((100vw - 120px) / 3), 412px"` : '';
     return `<article class="car-card">
       <div class="car-image-wrap"><img src="${escapeHtml(image)}"${responsiveImage} alt="${escapeHtml(car.name)}" width="800" height="540" loading="lazy" decoding="async"><span class="car-image-number">${String(index + 1).padStart(2, '0')} / АВТОМОБИЛИ</span></div>
       <div class="car-content"><p class="car-category">${car.category === 'wedding' ? 'Для особенных событий' : 'Комфорт в каждой детали'}</p><h3>${escapeHtml(car.name)}</h3><p class="car-description">${escapeHtml(car.description)}</p><p class="car-availability${availabilityClass}">${icons.calendar}<span>${escapeHtml(availabilityText)}</span></p><button class="button button-outline" type="button" data-car-action="${action}" data-car-id="${escapeHtml(car.id)}"${state.storageError ? ' disabled' : ''}>${actionText}${icons.arrow}</button></div>
@@ -253,7 +253,13 @@ const nav = $('#site-nav');
 function closeMenu() { menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Открыть меню'); nav.classList.remove('is-open'); }
 menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); nav.classList.toggle('is-open', open); });
 $$('a', nav).forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+window.matchMedia('(max-width: 700px)').addEventListener('change', closeMenu);
 document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });
 
 renderCarSelect();

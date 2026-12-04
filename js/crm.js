@@ -3,9 +3,11 @@ import { getCars, getReservations, getStorageStatus, createReservation, updateRe
 const $ = selector => document.querySelector(selector);
 const DAY = 86400000, OFFSET = 10800000;
 let activeTab = 'calendar', weekOffset = 0, toastTimer;
+const currentDayIndex = () => (new Date(Date.now() + OFFSET).getUTCDay() + 6) % 7;
+let selectedDay = currentDayIndex();
 let carImage = DEFAULT_CAR_IMAGE, photoVersion = 0, photoBusy = false, photoError = false;
 const descriptions = {
-  calendar: ['Календарь аренды', 'Весь автопарк и занятость — в одном месте.'],
+  calendar: ['Календарь аренды', 'Занятость автомобилей по дням.'],
   requests: ['Заявки и записи', 'Управляйте тестовыми обращениями и статусами.'],
   fleet: ['Автомобили', 'Настройте демонстрационный каталог.'],
 };
@@ -45,6 +47,7 @@ function setTab(name) {
   for (const panel of Object.keys(descriptions)) $(`#panel-${panel}`).hidden = panel !== name;
   $('#page-title').textContent = descriptions[name][0];
   $('#page-description').textContent = descriptions[name][1];
+  render();
 }
 
 function monday(now = Date.now()) {
@@ -58,49 +61,72 @@ function dateText(time, options) {
   return new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', ...options }).format(new Date(time));
 }
 
+function selectDay(index) {
+  selectedDay = index;
+  document.querySelectorAll('#calendar-days button').forEach((node, i) => {
+    node.setAttribute('aria-pressed', String(i === index));
+  });
+  document.querySelectorAll('.calendar-cell[data-day]').forEach(node => {
+    node.classList.toggle('selected-day', Number(node.dataset.day) === index);
+  });
+}
+
 function renderCalendar(cars, reservations) {
   const weekStart = monday() + weekOffset * 7 * DAY;
   $('#week-label').textContent = `${dateText(weekStart, { day: 'numeric', month: 'short' })} — ${dateText(weekStart + 6 * DAY, { day: 'numeric', month: 'short', year: 'numeric' })}`;
   const root = $('#calendar-grid'); root.replaceChildren();
+  const dayPicker = $('#calendar-days'); dayPicker.replaceChildren();
   root.append(el('div', 'calendar-corner', 'АВТОМОБИЛЬ / ДАТА'));
   const today = toLocalInput(new Date().toISOString()).slice(0, 10);
   for (let i = 0; i < 7; i++) {
     const date = weekStart + i * DAY;
     const isToday = toLocalInput(date).slice(0, 10) === today;
-    const header = el('div', `calendar-dayhead${isToday ? ' today' : ''}`, dateText(date, { weekday: 'short' }).toUpperCase());
-    header.append(el('strong', '', dateText(date, { day: 'numeric' })));
+    const weekday = dateText(date, { weekday: 'short' }).toUpperCase();
+    const dayNumber = dateText(date, { day: 'numeric' });
+    const header = el('div', `calendar-dayhead${isToday ? ' today' : ''}`, weekday);
+    header.append(el('strong', '', dayNumber));
     root.append(header);
+    const dayButton = button('', 'day-picker-button', () => selectDay(i));
+    dayButton.setAttribute('aria-label', dateText(date, { weekday: 'long', day: 'numeric', month: 'long' }));
+    if (isToday) dayButton.setAttribute('aria-current', 'date');
+    dayButton.append(el('span', '', weekday), el('strong', '', dayNumber));
+    dayPicker.append(dayButton);
   }
   for (const car of cars) {
     const label = el('div', 'calendar-car');
     const image = el('img'); image.src = isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE; image.alt = ''; image.width = 66; image.height = 40; image.loading = 'lazy';
-    label.append(image, el('strong', '', car.name), el('span', '', car.active ? 'Демонстрационный авто' : 'Скрыт из каталога'));
+    label.append(image, el('strong', '', car.name));
+    if (!car.active) label.append(el('span', '', 'Скрыт из каталога'));
     root.append(label);
     for (let i = 0; i < 7; i++) {
       const date = weekStart + i * DAY, end = date + DAY;
       const isToday = toLocalInput(date).slice(0, 10) === today;
       const cell = el('div', `calendar-cell${isToday ? ' today' : ''}`);
-      const add = button('+', 'calendar-add', () => openReservation(car.id, date));
-      add.setAttribute('aria-label', `Добавить запись: ${car.name}, ${dateText(date, { day: 'numeric', month: 'long' })}`);
-      if (!car.active) add.disabled = true;
-      cell.append(add);
+      cell.dataset.day = String(i);
+      if (car.active) {
+        const add = button('+', 'calendar-add', () => openReservation(car.id, date));
+        add.append(el('span', 'add-label', 'Запись'));
+        add.setAttribute('aria-label', `Добавить запись: ${car.name}, ${dateText(date, { day: 'numeric', month: 'long' })}`);
+        cell.append(add);
+      }
       const bookings = reservations.filter(item => item.carId === car.id && item.status !== 'cancelled' && item.startAt < end && item.endAt > date).sort((a, b) => a.startAt - b.startAt);
       for (const record of bookings) {
         const from = record.startAt < date ? '00:00' : dateText(record.startAt, { hour: '2-digit', minute: '2-digit' });
         const until = record.endAt >= end ? '24:00' : dateText(record.endAt, { hour: '2-digit', minute: '2-digit' });
         const chip = button('', `booking-chip ${record.status}`, () => {
-          $('#request-filter').value = 'all'; setTab('requests'); renderRequests(cars, reservations);
+          $('#request-filter').value = 'all'; setTab('requests');
           const card = document.getElementById(`reservation-${record.id}`);
           card?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
           card?.focus({ preventScroll: true });
         });
-        chip.append(el('strong', '', `${from}–${until}`), el('span', '', record.isExample ? 'Пример занятости' : record.eventType));
+        chip.append(el('strong', '', `${from}–${until}`), el('span', 'chip-event', record.isExample ? 'Пример занятости' : record.eventType), el('span', 'chip-status', STATUS_LABELS[record.status]));
         chip.title = `${STATUS_LABELS[record.status]} · ${record.customerName} · ${formatDateTime(record.start)} — ${formatDateTime(record.end)}`;
         cell.append(chip);
       }
       root.append(cell);
     }
   }
+  selectDay(selectedDay);
 }
 
 function statusAction(record, status, label, className = 'button secondary') {
@@ -158,7 +184,9 @@ function render() {
   $('#stat-pending').textContent = reservations.filter(item => item.status === 'pending').length;
   $('#pending-badge').textContent = reservations.filter(item => item.status === 'pending').length;
   $('#stat-confirmed').textContent = reservations.filter(item => item.status === 'confirmed').length;
-  renderCalendar(cars, reservations); renderRequests(cars, reservations); renderFleet(cars);
+  if (activeTab === 'calendar') renderCalendar(cars, reservations);
+  else if (activeTab === 'requests') renderRequests(cars, reservations);
+  else renderFleet(cars);
 }
 
 function openReservation(carId, day) {
@@ -245,7 +273,7 @@ $('#remove-car-photo').addEventListener('click', () => {
 });
 $('#previous-week').addEventListener('click', () => { weekOffset--; render(); });
 $('#next-week').addEventListener('click', () => { weekOffset++; render(); });
-$('#current-week').addEventListener('click', () => { weekOffset = 0; render(); });
+$('#current-week').addEventListener('click', () => { weekOffset = 0; selectedDay = currentDayIndex(); render(); });
 $('#request-filter').addEventListener('change', () => renderRequests(getCars(), getReservations()));
 $('#reservation-form').addEventListener('input', updateDuration);
 $('#reservation-form').elements.status.addEventListener('change', event => {

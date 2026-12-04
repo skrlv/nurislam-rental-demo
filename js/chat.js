@@ -1,4 +1,3 @@
-import { answerQuestion } from './chat-core.js?v=20261117-fleet';
 import { getCars, availability } from './store.js?v=20261117-fleet';
 
 /** A local knowledge helper. No visitor messages are sent to a server. */
@@ -37,9 +36,8 @@ export function initChat({ getContext = () => ({}), onApplyPeriod, onSelectCar }
   launcher.setAttribute('aria-controls', 'rental-chat-panel');
   launcher.setAttribute('aria-expanded', 'false');
   launcher.setAttribute('aria-label', 'Открыть помощника по аренде');
-  const panel = element('section', 'chat-panel');
-  panel.id = 'rental-chat-panel'; panel.hidden = true;
-  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'false');
+  const panel = element('dialog', 'chat-panel');
+  panel.id = 'rental-chat-panel';
   panel.setAttribute('aria-labelledby', 'rental-chat-title');
   const header = element('header', 'chat-header');
   const heading = element('div', 'chat-heading');
@@ -63,19 +61,56 @@ export function initChat({ getContext = () => ({}), onApplyPeriod, onSelectCar }
   const footnote = element('p', 'chat-footnote', 'Без внешнего AI и передачи сообщений. Не вводите личные данные.');
   panel.append(header, notice, transcript, chips, form, footnote);
   root.append(panel, launcher); document.body.append(root);
-  let isOpen = false, conversationDraft = null;
+  const compact = window.matchMedia('(max-width: 1000px), (pointer: coarse) and (max-height: 540px)');
+  const bookingForm = document.getElementById('availability-form');
+  let isOpen = false, conversationDraft = null, opener = launcher;
+
+  function placeLauncher() {
+    if (isOpen) setOpen(false);
+    if (compact.matches && bookingForm) bookingForm.after(launcher);
+    else root.append(launcher);
+  }
+  placeLauncher();
+  compact.addEventListener('change', placeLauncher);
+
+  const viewport = window.visualViewport;
+  function fitToViewport() {
+    if (!viewport || !compact.matches) return;
+    const inset = Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop);
+    panel.style.setProperty('--chat-visible-height', viewport.height + 'px');
+    panel.style.setProperty('--chat-keyboard-inset', inset + 'px');
+    panel.classList.toggle('chat-panel--short', viewport.height < 450);
+  }
 
   function context() {
     try { return { ...(getContext() || {}), ...(conversationDraft || {}) }; }
     catch { return conversationDraft || {}; }
   }
-  function setOpen(value) {
-    isOpen = value; panel.hidden = !value;
+  function setOpen(value, restoreFocus = true) {
+    if (value === isOpen) return;
+    isOpen = value;
     launcher.setAttribute('aria-expanded', String(value));
     launcher.setAttribute('aria-label', value ? 'Скрыть помощника по аренде' : 'Открыть помощника по аренде');
     root.classList.toggle('is-open', value);
-    if (value) { input.focus({ preventScroll: true }); scrollTranscript(); }
-    else launcher.focus({ preventScroll: true });
+    if (value) {
+      opener = document.activeElement instanceof HTMLElement ? document.activeElement : launcher;
+      if (compact.matches) {
+        fitToViewport();
+        panel.showModal();
+        close.focus({ preventScroll: true });
+        viewport?.addEventListener('resize', fitToViewport);
+        viewport?.addEventListener('scroll', fitToViewport);
+      } else {
+        panel.show();
+        input.focus({ preventScroll: true });
+      }
+      scrollTranscript();
+    } else {
+      viewport?.removeEventListener('resize', fitToViewport);
+      viewport?.removeEventListener('scroll', fitToViewport);
+      panel.close();
+      if (restoreFocus) opener.focus({ preventScroll: true });
+    }
   }
   function scrollTranscript() { transcript.scrollTop = transcript.scrollHeight; }
   function addMessage(text, from = 'bot', actions = []) {
@@ -98,6 +133,7 @@ export function initChat({ getContext = () => ({}), onApplyPeriod, onSelectCar }
               actionButton.textContent = 'Автомобиль выбран'; actionButton.disabled = true;
               addMessage('Автомобиль выбран. Дальше проверьте период в форме. Реальный заказ на этом демосайте не создаётся.');
             }
+            if (compact.matches) setOpen(false, false);
           } catch (error) {
             addMessage(error instanceof Error ? error.message : 'Не удалось применить выбор. Попробуйте форму на странице.');
           }
@@ -114,11 +150,12 @@ export function initChat({ getContext = () => ({}), onApplyPeriod, onSelectCar }
     chips.replaceChildren();
     for (const value of values.slice(0, 3)) chips.append(button('chat-chip', value, () => ask(value)));
   }
-  function ask(value) {
+  async function ask(value) {
     const text = String(value || '').trim();
     if (!text) return;
     addMessage(text, 'user'); input.value = '';
     try {
+      const { answerQuestion } = await import('./chat-core.js?v=20261117-fleet');
       const response = answerQuestion(text, context(), { cars: getCars(), availability });
       if (response.period) conversationDraft = { ...response.period };
       addMessage(response.text, 'bot', response.actions);
@@ -128,6 +165,7 @@ export function initChat({ getContext = () => ({}), onApplyPeriod, onSelectCar }
     }
   }
   form.addEventListener('submit', event => { event.preventDefault(); ask(input.value); });
+  panel.addEventListener('cancel', event => { event.preventDefault(); setOpen(false); });
   panel.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); setOpen(false); } });
   launcher.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen) setOpen(false); });
   addMessage('Здравствуйте! Помогу выбрать период, посмотреть машины и разобраться с арендой. Здесь работает бесплатная база ответов, без языковой модели.\n\nПопробуйте: «завтра с 15:00 на 3 часа».');

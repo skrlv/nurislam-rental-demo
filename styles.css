@@ -16,34 +16,140 @@ body.has-dialog{overflow:hidden}
 @media(max-width:700px){.page-shell{width:calc(100% - 36px)}.site-header{padding-inline:18px;gap:10px}.site-header .wordmark{font-size:17px}.demo-tag{margin-left:auto}.menu-toggle{display:flex}.site-nav{display:none;position:absolute;top:68px;left:12px;right:12px;border-radius:0 0 16px 16px;padding:18px 23px;background:#4e4458fa;box-shadow:0 15px 25px #1c122a25;font-size:14px;gap:10px;flex-direction:column;align-items:stretch}.site-nav.is-open{display:flex}.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}.hero{height:675px}.hero-copy{padding:129px 18px 0}.hero-copy .eyebrow{font-size:8px;letter-spacing:.23em;margin-bottom:16px}.hero h1{font-size:clamp(23px,4.65vw,33px);letter-spacing:.12em;line-height:1.6}.hero h1 span:nth-child(2){max-width:570px;margin-inline:auto}.hero-subtitle{max-width:330px;margin-inline:auto;font-size:11px;line-height:1.8}.hero-image{object-position:56% 60%}.hero-explore{bottom:109px;left:18px;font-size:8px;letter-spacing:.12em}.image-caption{display:none}.booking-section{margin-top:-79px}.booking-fields{grid-template-columns:1fr 1fr;row-gap:21px}.booking-field{padding-inline:14px}.booking-field.date-field{padding-left:29px}.booking-field:first-child{padding-left:26px}.booking-field:nth-child(3){border-left:0;padding-left:0}.booking-field:nth-child(4){padding-left:15px}.field-icon{width:16px;left:3px}.booking-field label{font-size:11px}.booking-field input,.booking-field select{font-size:12px;padding-block:5px}.booking-panel{padding:25px 19px 12px;border-radius:18px}.rental-modes{left:12px;right:auto;max-width:calc(100% - 24px);padding:4px}.mode-button{font-size:11px;padding:11px 16px}.booking-meta{font-size:9px}.form-message{font-size:10px;line-height:1.6;padding-top:11px}.demo-notice{font-size:9px;text-align:center;align-items:flex-start;gap:6px;margin-inline:10px}.demo-notice svg{margin-top:1px;width:12px}.catalog-section{padding-top:66px}.section-heading h2{font-size:33px}.section-heading .eyebrow{font-size:9px}.section-heading>p:not(.eyebrow){font-size:12px}.catalog-toolbar{margin:26px 0 22px;gap:10px}.catalog-filters{gap:6px}.filter-button{padding:8px 17px;font-size:11px}.catalog-status{font-size:10px;text-align:center}.car-grid{grid-template-columns:1fr;gap:22px;max-width:480px;margin-inline:auto}.car-image-wrap{aspect-ratio:1.64}.car-content{padding:22px}.car-card h3{font-size:26px;margin-bottom:7px}.car-description{min-height:0;font-size:12px;max-width:350px;margin-bottom:15px}.car-availability{font-size:12px;min-height:0;margin-bottom:18px}.car-card .button{font-size:12px;min-height:43px}.car-image-number{font-size:10px}.catalog-disclaimer{font-size:9px;max-width:390px}.how-layout{grid-template-columns:1fr;gap:36px}.how-layout .section-heading h2{font-size:39px}.how-layout .section-heading>p:not(.eyebrow){font-size:13px}.how-section{padding:53px 0}.steps-list li{grid-template-columns:41px 1fr;gap:12px;padding:22px 0}.steps-list h3{font-size:19px}.steps-list p{font-size:12px;max-width:none}.faq-section{grid-template-columns:1fr;gap:34px;padding:65px 0 54px}.faq-section .section-heading h2{font-size:38px}.faq-list summary{font-size:13px;padding:20px 0}.faq-list details>p{font-size:12px}.site-footer{align-items:flex-start;flex-direction:column;gap:24px;padding:27px 0 105px}.footer-right{text-align:left;gap:8px}.footer-right>span{max-width:none;font-size:9px}.site-footer .wordmark{font-size:20px}.request-dialog{padding:35px 24px 25px;border-radius:20px}.request-dialog h2{font-size:28px}.request-summary{padding:15px}.toast{bottom:85px;font-size:11px;border-radius:15px;width:max-content;max-width:calc(100vw - 35px)}}
 @media(max-width:380px){.page-shell{width:calc(100% - 24px)}.site-header{padding-inline:12px;gap:7px}.site-header .wordmark{font-size:15px}.demo-tag{font-size:7px;padding:3px 6px}.menu-toggle{width:34px;padding:5px}.hero{height:620px}.hero-copy{padding-top:123px}.hero h1{font-size:21px;letter-spacing:.1em}.hero-subtitle{font-size:10px;max-width:260px}.mode-button{font-size:10px;padding:10px 11px}.booking-panel{padding-inline:13px}.booking-field.date-field{padding-left:22px}.booking-field:first-child{padding-left:21px}.field-icon{width:14px;height:14px;left:0}.booking-field input{font-size:10px}.booking-field select{font-size:11px}.booking-meta{font-size:8px}.filter-button{padding:8px 12px;font-size:10px}.section-heading h2{font-size:30px}.car-content{padding:19px}.car-card h3{font-size:24px}.hero-explore{font-size:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}.car-card:hover,.button:hover:not(:disabled){transform:none}.car-card:hover img{transform:none}}
-/* Mobile keeps the whole vehicle visible, while controls remain touch-sized. */
-@media(max-width:700px){
- .hero{height:620px;background:linear-gradient(180deg,#b6a6cd 0%,#d2bad6 36%,#d9c2da 63%,#c5b5c5 100%)}
- .hero-image{inset:auto;width:min(130%,750px);max-width:none;height:auto;aspect-ratio:1672/941;left:50%;bottom:110px;transform:translateX(-50%);object-fit:contain;object-position:center;mask-image:linear-gradient(to bottom,transparent 0%,#000 29%,#000 100%)}
- .hero-explore{display:none}
- .booking-fields{row-gap:15px}
- .booking-field.date-field{grid-column:1/-1;border-left:0;padding:0 0 11px 28px;border-bottom:1px solid var(--line)}
- .booking-field.date-field .field-icon{left:0;top:5px;width:18px;height:18px}
- .booking-field label{font-size:12px}
- .booking-field input,.booking-field select{font-size:16px;min-height:44px;line-height:1.5;padding:7px 0}
- .booking-field input::-webkit-calendar-picker-indicator{width:16px;opacity:.65}
- .booking-fields .check-button{min-height:50px;font-size:13px}
- .booking-field:nth-child(3){padding-left:0}
- .rental-modes{left:10px;max-width:calc(100% - 20px)}
- .mode-button{min-height:44px}
- .dialog-input{font-size:16px;min-height:48px}
+@media (min-width: 1151px) {
+  .hero-explore { bottom: 184px; }
+  .image-caption { bottom: 195px; }
 }
-@media(max-width:380px){
- .hero-copy{padding-top:117px}
- .hero h1{font-size:21px;letter-spacing:.08em}
- .booking-field input,.booking-field select{font-size:16px}
- .booking-panel{padding-inline:15px}
- .mode-button{padding-inline:10px}
+@media (max-width: 1150px) {
+  .hero {
+    background: linear-gradient(180deg, #b6a6cd 0%, #d2bad6 36%, #d9c2da 68%, #c9bbc7 88%, var(--paper) 100%);
+  }
+  .hero-image {
+    inset: auto;
+    width: 110%;
+    max-width: none;
+    height: auto;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    object-fit: contain;
+    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 95%, transparent);
+  }
+  .hero-explore, .image-caption { display: none; }
 }
-@media(max-width:700px){.menu-toggle{width:44px;height:44px}.filter-button{min-height:44px}.car-card .button{min-height:44px}.site-nav a{min-height:44px;display:flex;align-items:center}.faq-list summary{min-height:48px}}
-@media(max-width:380px){.mode-button{font-size:11px;padding-inline:9px}.filter-button{font-size:11px;padding-inline:11px}}
-@media(min-width:701px) and (max-width:1150px){
- .hero{background:linear-gradient(180deg,#b6a6cd 0%,#d2bad6 36%,#d9c2da 63%,#c5b5c5 100%)}
- .hero-image{inset:auto;width:110%;max-width:none;height:auto;aspect-ratio:1672/941;left:50%;bottom:110px;transform:translateX(-50%);object-fit:contain;object-position:center;mask-image:linear-gradient(to bottom,transparent 0%,#000 29%,#000 100%)}
- .hero-explore,.image-caption{display:none}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .hero { height: clamp(630px, 81vw, 770px); min-height: 0; }
+  .hero-copy { padding-top: 112px; }
+  .booking-section { margin-top: -94px; }
+  .booking-panel { padding: 20px 24px 16px; }
+  .booking-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+  }
+  .booking-fields .booking-field {
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .booking-fields .date-field { padding-left: 28px; }
+  .booking-field .field-icon { left: 0; top: 13px; width: 17px; }
+  .booking-fields .check-button {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 14px 0 0;
+    min-height: 46px;
+    font-size: 13px;
+  }
+  .check-button svg { display: block; }
+  .booking-field label { font-size: 12px; }
+  .booking-field input, .booking-field select { font-size: 16px; min-height: 44px; padding-block: 7px; }
+  .booking-meta, .form-message, .demo-notice { font-size: 11px; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .car-card h3 { font-size: 24px; }
+  .car-content { padding: 20px; }
+  .car-description { font-size: 13px; min-height: 0; }
+  .car-availability { font-size: 12px; }
+  .car-card .button, .filter-button { font-size: 13px; min-height: 44px; }
+  .catalog-status, .steps-list p, .faq-list summary { font-size: 13px; }
+}
+@media (max-width: 700px) {
+  .hero { height: clamp(540px, calc(290px + 74vw), 710px); }
+  .hero-copy { padding-top: clamp(99px, 27vw, 124px); }
+  .hero-copy .eyebrow { font-size: 9px; }
+  .hero h1 { text-wrap: balance; }
+  .hero-subtitle { font-size: 12px; text-wrap: balance; }
+  .hero-image { width: min(130%, 750px); bottom: 38px; }
+  .site-header .demo-tag { font-size: 10px; border-color: #ffffff70; padding: 2px 7px; }
+  .site-nav { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); }
+  .menu-toggle { width: 44px; height: 44px; }
+  .site-nav a { min-height: 44px; display: flex; align-items: center; }
+  .booking-section { margin-top: -48px; }
+  .booking-panel { padding: 16px; }
+  .rental-modes {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 1.72fr;
+    gap: 2px;
+    width: min(100%, 390px);
+    max-width: 100%;
+    min-width: 0;
+    padding: 3px;
+    margin: 0 auto 16px;
+  }
+  .mode-button { min-height: 44px; font-size: 12px; padding: 4px clamp(7px, 2.1vw, 14px); }
+  .booking-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .booking-field { padding: 0; border: 0; }
+  .booking-fields .date-field {
+    grid-column: 1 / -1;
+    padding: 0 0 5px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .booking-field.date-field .field-icon { left: 0; top: 3px; width: 17px; height: 17px; }
+  .booking-field label { font-size: 12px; }
+  .booking-field input, .booking-field select { font-size: 16px; min-height: 44px; line-height: 1.5; padding: 7px 0; }
+  .booking-field input::-webkit-calendar-picker-indicator { width: 17px; opacity: .65; }
+  .booking-fields .check-button { min-height: 48px; font-size: 13px; }
+  .booking-meta { font-size: 11px; }
+  .form-message, .demo-notice, .catalog-disclaimer { font-size: 11px; }
+  .catalog-filters {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 4px;
+    width: min(100%, 430px);
+  }
+  .filter-button { min-width: 0; min-height: 44px; padding: 6px 4px; font-size: clamp(11px, 3.1vw, 13px); }
+  .car-card .button { min-height: 44px; font-size: 13px; }
+  .car-description, .faq-list details > p { font-size: 13px; }
+  .faq-list summary { min-height: 48px; }
+  .site-footer { gap: 14px; padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+  .footer-right > a, .site-footer .wordmark { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; width: fit-content; }
+  .footer-right > a { font-size: 13px; }
+  .footer-right > span, .site-footer p { font-size: 11px; }
+  .dialog-close { width: 44px; height: 44px; right: 8px; top: 8px; }
+  .request-dialog { max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px); }
+  .dialog-input { font-size: 16px; min-height: 48px; }
+  .dialog-intro, .request-dialog form .button, .request-success p { font-size: 13px; }
+  .summary-row, .dialog-label { font-size: 12px; }
+  .field-hint { font-size: 11px; }
+}
+@media (min-width: 540px) and (max-width: 700px) {
+  .booking-fields .date-field { grid-column: auto; }
+}
+@media (max-width: 539px) {
+  .booking-fields .booking-field:not(.date-field) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(78px, .52fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 380px) {
+  .mode-button { padding-inline: 3px; font-size: 12px; }
+  .request-dialog { width: calc(100% - 20px); max-width: none; padding-inline: 19px; }
 }
