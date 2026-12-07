@@ -29,7 +29,7 @@
 .catalog-section .section-heading { border-top: 1px solid #7b796e; padding-top: 19px; }
 .car-card { border-radius: 0; }
 @media (max-width: 700px) {
-  .site-header .site-nav { color: #252923; }
+  .site-header .site-nav { background: #f1ede3; color: #252923; border: 1px solid #c1bcac; }
   .rental-cover { min-height: 0; display: grid; grid-template-rows: auto auto; }
   .rental-cover-content { display: contents; }
   .rental-intro { grid-row: 1; max-width: none; width: 100%; padding: 25px var(--site-gutter) 22px; }
