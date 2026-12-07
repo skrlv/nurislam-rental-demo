@@ -84,6 +84,10 @@ function showCoverCar(car) {
   const priorUrl = coverPhoto.currentSrc;
   const frame = $('.rental-stage');
   coverCarId = car.id;
+  $('.cover-model').textContent = car.name;
+  $('[data-model-event]').textContent = eventNames[car.category] || 'Поездка';
+  $('[data-model-color]').textContent = car.color || 'Не указан';
+  $('.cover-spec').hidden = false;
   const firstPhoto = car.image === 'assets/images/rolls-royce.webp';
   const photo = isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE;
   coverPhoto.srcset = firstPhoto ? coverOriginalSet : '';
@@ -122,8 +126,12 @@ function refreshCover(cars) {
     button.dataset.coverCar = car.id;
     const thumbnail = new Image();
     thumbnail.alt = '';
-    thumbnail.loading = 'lazy';
-    thumbnail.src = isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE;
+    const previews = {
+      'assets/images/rolls-royce.webp': 'assets/images/hero-480.webp',
+      'assets/images/maybach.webp': 'assets/images/maybach-480.webp',
+      'assets/images/business.webp': 'assets/images/business-480.webp',
+    };
+    thumbnail.src = previews[car.image] || (isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE);
     const name = document.createElement('span');
     name.textContent = car.name;
     button.append(thumbnail, name);
@@ -134,20 +142,25 @@ function refreshCover(cars) {
   if (cars.length) showCoverCar(cars.find(car => car.id === coverCarId) || cars[0]);
   else {
     coverCarId = '';
+    $('.cover-model').textContent = 'Автопарк';
+    $('.cover-spec').hidden = true;
     coverPhoto.removeAttribute('srcset');
     coverPhoto.src = DEFAULT_CAR_IMAGE;
     coverPhoto.alt = 'Автомобили готовятся к показу';
   }
   if (focusId) [...coverPicker.children].find(button => button.dataset.coverCar === focusId)?.focus({preventScroll:true});
 }
-$('.rental-cover-action a').addEventListener('click', event => {
+function openFeaturedBooking(event) {
   if (!coverCarChosen || !coverCarId || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   carSelect.value = coverCarId;
   setFilter('all');
   invalidateAvailability();
   showBooking(coverCarId);
-});
+}
+for (const entry of document.querySelectorAll('.rental-cover-action a, .header-reserve')) {
+  entry.addEventListener('click', openFeaturedBooking);
+}
 function renderCarSelect() {
   const current = carSelect.value;
   const cars = getCars().filter(car => car.active);

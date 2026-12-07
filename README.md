@@ -1,6 +1,10 @@
-# Nurislam — интерактивная демоверсия
+# Nurislam — сайт автопроката и календарь заявок
 
-Демонстрация сайта премиального автопроката по утверждённому макету. Сайт: https://skrlv.github.io/nurislam-rental-demo/
+[Открыть сайт](https://skrlv.github.io/nurislam-rental-demo/) · [Посмотреть переход от кузова к салону](https://skrlv.github.io/nurislam-rental-demo/#scroll-story) · [Открыть демо CRM](https://skrlv.github.io/nurislam-rental-demo/crm.html)
+
+[![Выбор автомобиля на сайте и календарь менеджера на телефоне](assets/images/nurislam-overview.webp)](https://skrlv.github.io/nurislam-rental-demo/)
+
+В демо можно выбрать машину, проверить свободное время и проследить тестовую заявку до календаря менеджера. Данные сохраняются в браузере.
 
 ## Что можно проверить
 
