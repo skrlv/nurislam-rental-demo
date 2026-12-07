@@ -73,7 +73,6 @@ function setMode(mode, { preserveStart = true } = {}) {
 }
 
 let coverCarId = '';
-let coverCarChosen = false;
 const coverPhoto = $('.rental-panorama');
 const coverOriginalSizes = coverPhoto.sizes;
 const coverOriginalSet = coverPhoto.srcset;
@@ -135,10 +134,12 @@ function refreshCover(cars) {
     const name = document.createElement('span');
     name.textContent = car.name;
     button.append(thumbnail, name);
-    button.addEventListener('click', () => { coverCarChosen = true; showCoverCar(car); });
+    button.addEventListener('click', () => {
+      carSelect.value = car.id;
+      carSelect.dispatchEvent(new Event('change'));
+    });
     return button;
   }));
-  if (!cars.some(car => car.id === coverCarId)) coverCarChosen = false;
   if (cars.length) showCoverCar(cars.find(car => car.id === coverCarId) || cars[0]);
   else {
     coverCarId = '';
@@ -151,12 +152,9 @@ function refreshCover(cars) {
   if (focusId) [...coverPicker.children].find(button => button.dataset.coverCar === focusId)?.focus({preventScroll:true});
 }
 function openFeaturedBooking(event) {
-  if (!coverCarChosen || !coverCarId || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!carSelect.value || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  carSelect.value = coverCarId;
-  setFilter('all');
-  invalidateAvailability();
-  showBooking(coverCarId);
+  showBooking(carSelect.value);
 }
 for (const entry of document.querySelectorAll('.rental-cover-action a, .header-reserve')) {
   entry.addEventListener('click', openFeaturedBooking);
@@ -311,7 +309,18 @@ $$('.mode-button').forEach(button => button.addEventListener('click', () => { se
 startInput.addEventListener('change', () => { invalidateAvailability(); chat?.refreshContext(); });
 endInput.addEventListener('change', () => { invalidateAvailability(); chat?.refreshContext(); });
 eventSelect.addEventListener('change', () => chat?.refreshContext());
-carSelect.addEventListener('change', () => { state.checkedRange = null; renderCars(); setMessage('Проверьте период для выбранного автомобиля.'); chat?.refreshContext(); });
+carSelect.addEventListener('change', () => {
+  state.checkedRange = null;
+  const car = getCars().find(item => item.active && item.id === carSelect.value);
+  if (car) {
+    showCoverCar(car);
+    setFilter('all');
+  } else {
+    renderCars();
+  }
+  setMessage('Проверьте период для выбранного автомобиля.');
+  chat?.refreshContext();
+});
 $$('.filter-button').forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
 $('#car-grid').addEventListener('click', event => {
   const action = event.target.closest('[data-car-action]');
