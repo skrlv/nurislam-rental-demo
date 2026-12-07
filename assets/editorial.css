@@ -1,0 +1,53 @@
+.site-header { background: #1d2323; color: #f7f1e7; border-bottom-color: #48504b; }
+.site-header .wordmark, .site-header .site-nav a { color: inherit; }
+.site-header .demo-tag { color: #d9dccc; border-color: #747c71; }
+.site-header .menu-toggle { color: white; }
+.rental-cover {
+  display: grid; min-height: clamp(570px,81svh,840px);
+  isolation: isolate; background: #1d2323; color: #f8f3e9;
+}
+.rental-cover::after { display: none; }
+.rental-stage { position: absolute; inset: 0; z-index: -1; }
+.rental-panorama { position: absolute; inset: 0 0 0 auto; width: 83%; height: 100%; z-index: 0; object-fit: cover; object-position: center 60%; }
+.rental-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#1d2323 8%,#1d2323ef 22%,#1d232387 41%,transparent 66%),linear-gradient(0deg,#151c1bef,transparent 24%); }
+.rental-cover-content { grid-template-columns: 1fr; grid-template-rows: 1fr auto; align-items: center; gap: 26px; padding-block: clamp(32px,4vw,70px) 15px; }
+.rental-intro { max-width: 62%; }
+.rental-imprint { margin: 0 0 23px; color: #e6d6b5; font: 600 11px/1.4 Arial,sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.rental-cover h1 { color: #fffaf2; font-size: clamp(67px,6.5vw,115px); line-height: .94; letter-spacing: -.065em; }
+.rental-cover h1 em { color: #f1d7a6; }
+.rental-cover-action { margin-top: 23px; justify-self: start; color: #fff8eb; max-width: 33ch; }
+.rental-cover-action a { color: #222b27; background: #ece4d4; border: 1px solid #ece4d4; }
+.rental-cover-action a:hover { background: #fff4da; color: #1d2421; }
+.rental-selection { display: flex; align-items: center; justify-content: space-between; gap: 22px; border-top: 1px solid #baae95; padding-block: 10px 0; }
+.rental-selection[hidden] { display: none; }
+.rental-selection p { font-size: 12px; letter-spacing: .065em; text-transform: uppercase; color: #f0e7d5; flex: none; }
+.rental-choices { display: flex; min-width: 0; overflow-x: auto; gap: 6px; }
+.rental-choices button { flex: none; background: #232a27e8; border: 1px solid #81877b; color: #fff8eb; padding: 7px 17px; min-height: 44px; font: inherit; font-size: 14px; }
+.rental-choices button[aria-pressed="true"] { background: #e9dfcc; color: #202823; }
+.rental-cover :focus-visible, .site-header :focus-visible { outline: 3px solid #ffce8f; outline-offset: -3px; }
+.booking-section { margin-top: 0; padding-top: clamp(22px,3vw,42px); }
+.catalog-section .section-heading { border-top: 1px solid #7b796e; padding-top: 19px; }
+.car-card { border-radius: 0; }
+@media (max-width: 700px) {
+  .site-header .site-nav { color: #252923; }
+  .rental-cover { min-height: 0; display: grid; grid-template-rows: auto auto; }
+  .rental-cover-content { display: contents; }
+  .rental-intro { grid-row: 1; max-width: none; width: 100%; padding: 25px var(--site-gutter) 22px; }
+  .rental-cover h1 { font-size: clamp(46px,10.8vw,73px); }
+  .rental-imprint { margin-bottom: 15px; }
+  .rental-cover-action { margin-top: 15px; max-width: 38ch; }
+  .rental-cover-action a { width: auto; }
+  .rental-stage { position: relative; inset: auto; z-index: 0; grid-row: 2; aspect-ratio: 1.7; width: 100%; }
+  .rental-stage::after { display: none; }
+  .rental-panorama { position: absolute; inset: 0; width: 100%; height: 100%; object-position: center 64%; }
+  .rental-selection { grid-row: 3; display: block; padding: 12px var(--site-gutter); }
+  .rental-selection p { margin: 0 0 8px; }
+  .rental-choices button { padding: 6px 10px; font-size: 12px; }
+  .booking-section { margin-top: 0; }
+}
+
+.fleet-edition { background: #e5e0d6; margin-block: clamp(32px, 5vw, 78px); }
+.fleet-edition .catalog-section { padding-block: clamp(32px, 5vw, 72px); }
+.fleet-edition .section-heading { border-top: 2px solid #343831; }
+.fleet-edition #catalog-title { font: 400 clamp(43px, 5.2vw, 88px)/1.02 Georgia,serif; letter-spacing: -.065em; }
+.fleet-edition .car-card { background: #f6f4ed; border-color: #bdb9ae; }

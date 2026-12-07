@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="ui.css?v=20261204-grid">
   <link rel="stylesheet" href="styles.css?v=444814bce">
   <link rel="stylesheet" href="chat.css?v=20261204-grid">
+  <link rel="stylesheet" href="assets/editorial.css?v=c8d9cd5cd">
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к автомобилям</a>
@@ -32,13 +33,20 @@
   </header>
 
   <main>
-    <section class="rental-cover" data-enter aria-labelledby="hero-title">
-      <img class="rental-panorama" src="assets/images/hero-720.webp" srcset="assets/images/hero-480.webp 480w, assets/images/hero-720.webp 720w, assets/images/hero-1024.webp 1024w, assets/images/hero-1280.webp 1280w, assets/images/hero-1920.webp 1672w" sizes="100vw" alt="Белый премиальный автомобиль на террасе в мягком свете рассвета" width="1672" height="941" fetchpriority="high" decoding="async">
+    <section class="rental-cover" aria-labelledby="hero-title">
+      <div class="rental-stage"><img class="rental-panorama" src="assets/images/hero-720.webp" srcset="assets/images/hero-480.webp 480w, assets/images/hero-720.webp 720w, assets/images/hero-1024.webp 1024w, assets/images/hero-1280.webp 1280w, assets/images/hero-1920.webp 1672w" sizes="100vw" alt="Белый премиальный автомобиль на террасе в мягком свете рассвета" width="1672" height="941" fetchpriority="high" decoding="async"></div>
       <div class="rental-cover-content page-shell">
-        <h1 id="hero-title">Автомобили<br><em>для событий.</em></h1>
-        <div class="rental-cover-action">
-          <p>На несколько часов или дней. Подберите автомобиль к дате вашей поездки.</p>
-          <a href="#booking">Подобрать автомобиль <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/ui.svg#down"/></svg></a>
+        <div class="rental-intro">
+          <p class="rental-imprint">Nurislam · Аренда автомобилей</p>
+          <h1 id="hero-title">Автомобили<br><em>для событий.</em></h1>
+          <div class="rental-cover-action">
+            <p>Для свадьбы, деловой встречи или дня в городе. Выберите машину и проверьте даты.</p>
+            <a href="#booking">Подобрать автомобиль <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/ui.svg#down"/></svg></a>
+          </div>
+        </div>
+        <div class="rental-selection">
+          <p>Выбор автомобиля</p>
+          <div class="rental-choices" role="group" aria-label="Автомобиль на обложке"></div>
         </div>
       </div>
     </section>
@@ -78,6 +86,7 @@
       <p class="demo-notice"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui.svg#info"></use></svg><span>Тестовый календарь. Заявки сохраняются только в этом браузере.</span></p>
     </section>
 
+    <div class="fleet-edition">
     <section class="catalog-section page-shell" id="catalog" aria-labelledby="catalog-title">
       <div class="section-heading">
         <h2 id="catalog-title">Автопарк</h2>
@@ -93,6 +102,7 @@
       <div class="car-grid" id="car-grid"><p class="catalog-loading">Подготавливаем автомобили…</p></div>
       <p class="catalog-disclaimer">Автомобили и фотографии приведены для демонстрации. Реальный состав автопарка и условия будут уточнены.</p>
     </section>
+    </div>
 
     <section class="how-section" id="how-it-works" aria-labelledby="how-title">
       <div class="page-shell how-layout">
@@ -136,7 +146,7 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript-notice">Для проверки календаря и работы помощника включите JavaScript. Эта версия предназначена для демонстрации.</p></noscript>
-  <script type="module" src="js/app.js?v=20261204-grid"></script>
+  <script type="module" src="js/app.js?v=11b54b39a"></script>
   <script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>

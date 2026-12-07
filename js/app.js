@@ -72,11 +72,64 @@ function setMode(mode, { preserveStart = true } = {}) {
   invalidateAvailability();
 }
 
+let coverCarId = '';
+let coverCarChosen = false;
+const coverPhoto = $('.rental-panorama');
+const coverOriginalSizes = coverPhoto.sizes;
+const coverOriginalSet = coverPhoto.srcset;
+const coverOriginalSource = coverPhoto.getAttribute('src');
+const coverPicker = $('.rental-choices');
+function showCoverCar(car) {
+  const prior = coverCarId;
+  coverCarId = car.id;
+  const firstPhoto = car.image === 'assets/images/rolls-royce.webp';
+  const photo = isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE;
+  coverPhoto.srcset = firstPhoto ? coverOriginalSet : '';
+  coverPhoto.sizes = firstPhoto ? coverOriginalSizes : '';
+  coverPhoto.src = firstPhoto ? coverOriginalSource : photo;
+  coverPhoto.alt = 'Демонстрационный автомобиль — ' + car.name;
+  for (const button of coverPicker.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.coverCar === car.id));
+  }
+  if (prior && prior !== car.id && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    coverPhoto.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  }
+}
+function refreshCover(cars) {
+  $('.rental-selection').hidden = !cars.length;
+  const focusId = document.activeElement?.dataset.coverCar;
+  coverPicker.replaceChildren(...cars.map(car => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.coverCar = car.id;
+    button.textContent = car.name;
+    button.addEventListener('click', () => { coverCarChosen = true; showCoverCar(car); });
+    return button;
+  }));
+  if (!cars.some(car => car.id === coverCarId)) coverCarChosen = false;
+  if (cars.length) showCoverCar(cars.find(car => car.id === coverCarId) || cars[0]);
+  else {
+    coverCarId = '';
+    coverPhoto.removeAttribute('srcset');
+    coverPhoto.src = DEFAULT_CAR_IMAGE;
+    coverPhoto.alt = 'Автомобили готовятся к показу';
+  }
+  if (focusId) [...coverPicker.children].find(button => button.dataset.coverCar === focusId)?.focus({preventScroll:true});
+}
+$('.rental-cover-action a').addEventListener('click', event => {
+  if (!coverCarChosen || !coverCarId || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  carSelect.value = coverCarId;
+  setFilter('all');
+  invalidateAvailability();
+  showBooking(coverCarId);
+});
 function renderCarSelect() {
   const current = carSelect.value;
   const cars = getCars().filter(car => car.active);
   carSelect.innerHTML = '<option value="">Любая модель</option>' + cars.map(car => `<option value="${escapeHtml(car.id)}">${escapeHtml(car.name)}</option>`).join('');
   carSelect.value = cars.some(car => car.id === current) ? current : '';
+  refreshCover(cars);
 }
 
 function renderCars() {
