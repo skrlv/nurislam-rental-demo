@@ -1,0 +1,78 @@
+portfolio-model.model-stage {
+  --scene-ink: #262623;
+  --scene-paper: #f5f3ee;
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  position: relative; isolation: isolate; color: var(--scene-ink); background: var(--scene-paper);
+}
+.model-stage .model-launch {
+  position: relative; display: block; flex: 1; min-height: 0; width: 100%;
+  padding: 0; margin: 0; max-width: none; border: 0; border-radius: 0; background: transparent;
+  color: inherit; text-decoration: none; overflow: hidden; transform: none;
+}
+.model-stage .model-visual { position: absolute; inset: 0; display: block; overflow: hidden; }
+.model-stage .model-visual > img.model-poster, .model-stage .model-visual > video.model-film {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover;
+  object-position: var(--scene-position,center); max-width: none; margin: 0;
+  animation: none; transform: none; pointer-events: none;
+}
+.model-stage .model-visual > video.model-film { opacity: 0; }
+.model-stage .model-visual > video.is-playing { opacity: 1; }
+.model-stage .model-action {
+  position: absolute; bottom: clamp(14px,2.1vw,30px); left: clamp(14px,2.1vw,30px);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px;
+  background: #fcfaf3; color: #24241f; padding: 8px 17px 8px 13px; border: 1px solid #26232032;
+  border-radius: 24px; font: 550 14px/1.2 system-ui,sans-serif; letter-spacing: -.018em;
+  box-shadow: 0 2px 12px #1716101a;
+}
+.model-action .model-dimension { padding-left: 8px; border-left: 1px solid currentColor; font: 600 10px/1.2 system-ui,sans-serif; letter-spacing: .03em; }
+.model-action svg { width: 21px; height: 21px; flex: 0 0 21px; }
+.model-stage .model-caption {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 3px 12px; padding: 11px clamp(14px,2.1vw,30px); background: var(--scene-paper);
+  color: var(--scene-ink); font: 500 13px/1.4 system-ui,sans-serif; letter-spacing: -.012em;
+}
+.model-stage .model-credit,.model-room .model-credit { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 5px; }
+.model-credit a, .model-stage .model-credit a, .model-room .model-credit a {
+  position: static; width: auto; min-height: 0; border: 0; border-radius: 0; margin: 0; padding: 0;
+  background: none; color: inherit; display: inline; font: 400 11px/1.45 system-ui,sans-serif;
+  letter-spacing: 0; text-transform: none; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; transform: none;
+}
+.model-stage .model-launch:focus-visible { outline: 3px solid #ef932b; outline-offset: -5px; z-index: 2; }
+.model-room[open] {
+  position: fixed; inset: 0; z-index: 9999; margin: auto; box-sizing: border-box; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0,1fr) auto; padding: 0; width: min(1120px,calc(100vw - 36px));
+  height: min(800px,calc(100svh - 48px)); max-width: none; max-height: none; border: 1px solid #47473e;
+  border-radius: 14px; color: #f6f4ed; background: #282822; box-shadow: 0 28px 90px #0005;
+}
+.model-room::backdrop { background: #141510c9; }
+body:has(.model-room[open]) { overflow: hidden; }
+.model-room .model-room-head,.model-room .model-room-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding: 9px 16px; }
+.model-room .model-room-title { color:inherit; margin:0; font: 550 clamp(15px,2vw,21px)/1.25 system-ui,sans-serif; letter-spacing:-.025em; }
+.model-room .model-close { border-radius:50%; min-width:44px; min-height:44px; padding:0; border:1px solid #6a6a5e; background:transparent; color:inherit; cursor:pointer; font:400 26px/1 system-ui,sans-serif; }
+.model-room .model-room-stage { position:relative; overflow:hidden; background:#dedbd4; min-height:0; }
+.model-room .model-status { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); padding:8px 12px; margin:0; width:max-content; max-width:80%; background:#f7f5ef; color:#302f2a; border-radius:6px; font:14px/1.4 system-ui,sans-serif; pointer-events:none; }
+.model-room .model-embed,.model-room .model-native { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
+.model-room .model-room-foot { min-height:42px; flex-wrap:wrap; }
+.model-room .model-original { color:inherit; font: 500 12px/1.5 system-ui,sans-serif; text-decoration:underline; text-underline-offset:3px; }
+.model-room a:focus-visible,.model-room button:focus-visible { outline:3px solid #ffc589;outline-offset:2px; }
+@media (prefers-reduced-motion:no-preference) {
+  .model-room[open] { animation:model-open .24s cubic-bezier(.22,1,.36,1) both; }
+  .model-action { transition: transform .18s ease-out,background-color .18s ease-out; }
+  @media (hover:hover) and (pointer:fine) { .model-launch:hover .model-action { transform:translateY(-2px);background:#fff; } }
+  .model-launch:active .model-action { transform:scale(.97); }
+}
+@keyframes model-open { from {opacity:.6;transform:perspective(1200px) rotateX(3deg) scale(.985)} to {opacity:1;transform:none} }
+@media(max-width:650px) {
+  .model-room[open] { width:calc(100vw - 12px); height:calc(100svh - 20px);border-radius:10px; }
+  .model-room .model-room-head,.model-room .model-room-foot { padding:7px 10px; }
+  .model-stage .model-caption {font-size:12px;}
+}
+
+.model-room .model-angles { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:7px; padding:2px; border:1px solid #ccc9bc; border-radius:28px; background:#faf8f0; color:#302e28; font:500 12px/1 system-ui,sans-serif; }
+.model-room .model-turn { width:44px; height:44px; min-height:44px; min-width:44px; margin:0; border:0; border-radius:50%; background:transparent; color:inherit; font:20px/1 system-ui,sans-serif; cursor:pointer; }
+.model-room .model-turn:focus-visible {outline-color:#714824;outline-offset:-3px;}
+
+.model-room .model-loading-cover { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#ddd9d2; pointer-events:none; z-index:1; }
+.model-room .model-status { z-index:2; left:16px; bottom:16px; top:auto; transform:none; max-width:calc(100% - 32px); }
+.model-room .model-loading-cover.is-ready {opacity:0;}
+@media(prefers-reduced-motion:no-preference) { .model-room .model-loading-cover {transition:opacity .18s ease-out;} }

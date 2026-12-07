@@ -244,3 +244,27 @@ body.has-dialog{overflow:hidden}
 #how-title { --ink: #262925; --bg: #817e74; }
 
 html:has(:focus-visible) { scroll-behavior: auto; }
+
+/* Interactive model composition */
+.rental-cover {display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);grid-template-rows:1fr;align-items:stretch;min-height:clamp(465px,68svh,720px);padding:0;background:#2d2d2e;color:#fcf8ee;}
+.rental-cover::after {display:none;}
+.rental-cover .rental-cover-content {grid-column:1;grid-row:1;position:relative;inset:auto;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,2.6vw,42px);width:auto;max-width:none;margin:0;padding:clamp(28px,4.6vw,80px);}
+.rental-cover h1 {color:#fffcf4;font-size:clamp(52px,5.6vw,100px);line-height:.94;}
+.rental-cover h1 em {color:#e3c9b4;}
+.rental-cover .rental-cover-action {color:#ece8e3;max-width:30ch;margin:0;}
+.rental-cover .rental-cover-action a {background:#f1e4d6;color:#292625;}
+.rental-cover .scene-nurislam {grid-column:2;grid-row:1;--scene-paper:#353536;--scene-ink:#faf6ee;}
+.scene-nurislam .model-visual {background:linear-gradient(#464448,#67646a 62%,#423e40);}
+.scene-nurislam .model-visual > img.model-poster,.scene-nurislam .model-visual > video.model-film {object-fit:contain;}
+@media(max-width:740px) {
+ .rental-cover {display:flex;flex-direction:column;min-height:0;}
+ .rental-cover .rental-cover-content {order:0;align-self:stretch;padding:24px 5.5%;gap:15px;}
+ .rental-cover h1 {font-size:clamp(47px,12vw,74px);}
+ .rental-cover .rental-cover-action {max-width:42ch;}
+ .rental-cover .scene-nurislam {order:1;min-height:clamp(265px,72vw,420px);}
+}
+.rental-cover .rental-cover-content { container-type:inline-size; }
+.rental-cover h1 { font-size:clamp(45px,15cqw,96px); }
+.rental-cover h1 em { white-space:nowrap; }
+.booking-section.page-shell { margin-top:clamp(16px,2vw,32px); }
+@media(max-width:740px) { .rental-cover h1 { font-size:clamp(44px,12vw,72px); } }
