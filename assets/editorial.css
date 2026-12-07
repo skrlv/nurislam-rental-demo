@@ -51,3 +51,36 @@
 .fleet-edition .section-heading { border-top: 2px solid #343831; }
 .fleet-edition #catalog-title { font: 400 clamp(43px, 5.2vw, 88px)/1.02 Georgia,serif; letter-spacing: -.065em; }
 .fleet-edition .car-card { background: #f6f4ed; border-color: #bdb9ae; }
+
+.rental-stage { overflow: hidden; }
+.rental-stage::after { z-index: 2; }
+.rental-stage .fleet-outgoing { position: absolute; inset: 0 0 0 auto; width: 83%; height: 100%; object-fit: cover; object-position: center 60%; z-index: 1; }
+.rental-selection { align-items: center; padding-block: 10px 0; }
+.fleet-caption { display: flex; align-items: baseline; gap: 14px; }
+.rental-selection .fleet-caption p { margin: 0; }
+.fleet-count { font: italic 400 clamp(24px,2.8vw,41px)/1 Georgia,serif; white-space: nowrap; color: #fff0d1; }
+.rental-choices { gap: 6px; }
+.rental-choices button { display: grid; grid-template-columns: clamp(38px,5vw,78px) auto; align-items: center; gap: 9px; padding: 4px 9px 4px 4px; text-align: left; }
+.rental-choices button img { width: 100%; height: 39px; object-fit: cover; }
+@media(prefers-reduced-motion:no-preference) {
+  .rental-intro h1 { animation: fleet-title .8s cubic-bezier(.22,.72,.12,1) both; }
+  @keyframes fleet-title { from { transform: translateX(-12px); clip-path: inset(0 78% 0 0); } }
+}
+@media(max-width:760px) {
+  .rental-stage .fleet-outgoing { inset: 0; width: 100%; object-position: center 60%; }
+  .fleet-caption { margin-bottom: 8px; justify-content: space-between; }
+  .fleet-count { font-size: 20px; }
+  .rental-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .rental-choices button { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 3px; font-size: 11px; }
+  .rental-choices button img { height: 36px; }
+  .rental-choices button span { white-space: normal; overflow-wrap: anywhere; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+
+    .steps-list li { position: relative; view-timeline-name: --step; }
+    .steps-list li::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: #9a7144; transform-origin: left; animation: step-read linear both; animation-timeline: --step; animation-range: entry 5% entry 97%; }
+    @keyframes step-read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

@@ -81,6 +81,8 @@ const coverOriginalSource = coverPhoto.getAttribute('src');
 const coverPicker = $('.rental-choices');
 function showCoverCar(car) {
   const prior = coverCarId;
+  const priorUrl = coverPhoto.currentSrc;
+  const frame = $('.rental-stage');
   coverCarId = car.id;
   const firstPhoto = car.image === 'assets/images/rolls-royce.webp';
   const photo = isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE;
@@ -91,8 +93,24 @@ function showCoverCar(car) {
   for (const button of coverPicker.children) {
     button.setAttribute('aria-pressed', String(button.dataset.coverCar === car.id));
   }
-  if (prior && prior !== car.id && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    coverPhoto.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  const buttons = [...coverPicker.children];
+  const index = buttons.findIndex(button => button.dataset.coverCar === car.id);
+  $('.fleet-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(buttons.length).padStart(2, '0');
+  if (prior && prior !== car.id && priorUrl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    frame.querySelector('.fleet-outgoing')?.remove();
+    const previous = new Image();
+    previous.alt = '';
+    previous.className = 'fleet-outgoing';
+    previous.src = priorUrl;
+    frame.append(previous);
+    coverPhoto.decode().then(() => {
+      if (!previous.isConnected) return;
+      const transition = previous.animate(
+        [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 100% 0 0)' }],
+        { duration: 620, easing: 'cubic-bezier(.26,.72,.18,1)' }
+      );
+      transition.finished.then(() => previous.remove(), () => previous.remove());
+    }).catch(() => previous.remove());
   }
 }
 function refreshCover(cars) {
@@ -102,7 +120,13 @@ function refreshCover(cars) {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.coverCar = car.id;
-    button.textContent = car.name;
+    const thumbnail = new Image();
+    thumbnail.alt = '';
+    thumbnail.loading = 'lazy';
+    thumbnail.src = isSafeCarImage(car.image) ? car.image : DEFAULT_CAR_IMAGE;
+    const name = document.createElement('span');
+    name.textContent = car.name;
+    button.append(thumbnail, name);
     button.addEventListener('click', () => { coverCarChosen = true; showCoverCar(car); });
     return button;
   }));
